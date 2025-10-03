@@ -38,6 +38,8 @@ def get_patch():
 def set_parameter():
     address = request.json.get('address')
     value = request.json.get('value')
+    if isinstance(address, list):
+        address = tuple(address)
     patches[current_patch].set_parameter(address, value)
     return jsonify({'status': 'success'})
 
