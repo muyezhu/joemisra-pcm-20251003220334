@@ -1,0 +1,310 @@
+/* Modern PCM Patch Editor Styles */
+
+:root {
+  --bg-primary: #1a1a1a;
+  --bg-secondary: #252525;
+  --bg-tertiary: #2f2f2f;
+  --text-primary: #e0e0e0;
+  --text-secondary: #b0b0b0;
+  --accent: #00a8ff;
+  --accent-hover: #0090dd;
+  --danger: #ff4444;
+  --success: #44ff44;
+  --border: #404040;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+h1 {
+  font-size: 2rem;
+  margin-bottom: 30px;
+  color: var(--accent);
+  text-align: center;
+}
+
+h2 {
+  font-size: 1.3rem;
+  margin-bottom: 15px;
+  color: var(--text-primary);
+  border-bottom: 2px solid var(--accent);
+  padding-bottom: 5px;
+}
+
+.section {
+  background-color: var(--bg-secondary);
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 20px;
+  border: 1px solid var(--border);
+}
+
+.control-group {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+select, input[type="text"], input[type="number"] {
+  background-color: var(--bg-tertiary);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  padding: 8px 12px;
+  border-radius: 4px;
+  font-size: 14px;
+  transition: border-color 0.2s;
+}
+
+select:hover, input:hover {
+  border-color: var(--accent);
+}
+
+select:focus, input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(0, 168, 255, 0.2);
+}
+
+button {
+  background-color: var(--accent);
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+button:hover {
+  background-color: var(--accent-hover);
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+/* Macro Controls */
+.macro-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+  margin-top: 15px;
+}
+
+.macro-control {
+  background-color: var(--bg-tertiary);
+  border-radius: 6px;
+  padding: 15px;
+  border: 1px solid var(--border);
+}
+
+.macro-control h3 {
+  font-size: 1rem;
+  margin-bottom: 10px;
+  color: var(--text-secondary);
+}
+
+.macro-slider {
+  width: 100%;
+  height: 40px;
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  outline: none;
+  margin: 10px 0;
+}
+
+.macro-slider::-webkit-slider-track {
+  width: 100%;
+  height: 6px;
+  background: var(--bg-primary);
+  border-radius: 3px;
+}
+
+.macro-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  background: var(--accent);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.macro-slider::-webkit-slider-thumb:hover {
+  background: var(--accent-hover);
+}
+
+.macro-value {
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+/* Modulation Matrix */
+.mod-matrix-controls {
+  margin-bottom: 15px;
+}
+
+.mod-matrix {
+  max-height: 400px;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 10px;
+  background-color: var(--bg-tertiary);
+}
+
+.mod-slot {
+  display: grid;
+  grid-template-columns: 30px 150px 50px 150px 100px 80px 40px;
+  gap: 10px;
+  align-items: center;
+  padding: 10px;
+  background-color: var(--bg-secondary);
+  border-radius: 4px;
+  margin-bottom: 8px;
+  transition: opacity 0.2s;
+}
+
+.mod-slot:hover {
+  background-color: var(--bg-primary);
+}
+
+.mod-slot.disabled {
+  opacity: 0.5;
+}
+
+.mod-slot-index {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+.mod-slot select {
+  width: 100%;
+  padding: 6px;
+  font-size: 12px;
+}
+
+.mod-slot input[type="range"] {
+  width: 100%;
+}
+
+.mod-slot input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+}
+
+.mod-slot button {
+  padding: 4px 8px;
+  font-size: 12px;
+  background-color: var(--danger);
+}
+
+.mod-slot button:hover {
+  background-color: #cc0000;
+}
+
+/* Parameters */
+.parameter-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 15px;
+}
+
+.parameter {
+  background-color: var(--bg-tertiary);
+  border-radius: 4px;
+  padding: 12px;
+  border: 1px solid var(--border);
+}
+
+.parameter label {
+  display: block;
+  font-size: 0.9rem;
+  margin-bottom: 5px;
+  color: var(--text-secondary);
+}
+
+.parameter input[type="range"] {
+  width: 100%;
+  margin-bottom: 5px;
+}
+
+.parameter-value {
+  font-size: 0.85rem;
+  color: var(--accent);
+  text-align: right;
+}
+
+/* Debug */
+pre {
+  background-color: var(--bg-tertiary);
+  padding: 15px;
+  border-radius: 4px;
+  overflow-x: auto;
+  font-family: 'Consolas', 'Monaco', monospace;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--text-secondary);
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .container {
+    padding: 10px;
+  }
+  
+  .macro-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .mod-slot {
+    grid-template-columns: 1fr;
+    gap: 5px;
+  }
+  
+  .mod-slot > * {
+    width: 100% !important;
+  }
+}

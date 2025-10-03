@@ -3,19 +3,62 @@
   <head>
     <meta charset="UTF-8">
     <title>PCM Patch Editor</title>
+    <link rel="stylesheet" href="styles.css">
   </head>
   <body>
-    <h1>PCM Patch Editor</h1>
-    <h2>MIDI Ports</h2>
-    <select id="midi-ports"></select>
-    <button id="open-port">Open Port</button>
-    <button id="close-port">Close Port</button>
-    <h2>Patch</h2>
-    <select id="patch-type">
-      <option value="JV-1080">JV-1080</option>
-      <option value="XV-5080">XV-5080</option>
-    </select>
-    <pre id="patch-data"></pre>
+    <div class="container">
+      <h1>PCM Patch Editor</h1>
+      
+      <div class="section">
+        <h2>MIDI Ports</h2>
+        <div class="control-group">
+          <select id="midi-ports"></select>
+          <button id="open-port">Open Port</button>
+          <button id="close-port">Close Port</button>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>Patch</h2>
+        <div class="control-group">
+          <select id="patch-type">
+            <option value="JV-1080">JV-1080</option>
+            <option value="XV-5080">XV-5080</option>
+          </select>
+          <input type="text" id="patch-name" placeholder="Patch Name">
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>Macro Controls</h2>
+        <div id="macro-controls" class="macro-grid">
+          <!-- Macro controls will be dynamically inserted here -->
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>Modulation Matrix</h2>
+        <div class="mod-matrix-controls">
+          <button id="add-modulation">Add Modulation</button>
+          <button id="clear-modulations">Clear All</button>
+        </div>
+        <div id="modulation-matrix" class="mod-matrix">
+          <!-- Modulation slots will be dynamically inserted here -->
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>Parameters</h2>
+        <div id="parameters" class="parameter-grid">
+          <!-- Parameter controls will be dynamically inserted here -->
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>Debug</h2>
+        <pre id="patch-data"></pre>
+      </div>
+    </div>
 
     <script src="renderer.js"></script>
   </body>
